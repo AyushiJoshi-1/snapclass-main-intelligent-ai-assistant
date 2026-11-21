@@ -1,0 +1,17 @@
+# Utilities
+numpy
+pandas
+
+# Face Recognition
+scikit-learn
+dlib-bin # face recognition
+git+https://github.com/ageitgey/face_recognition_models #github repo
+setuptools<70.0.0 # uppr wala pyhton ka package ni h to use install krne k lie #and that means ki version 70 hi chiye uske baad ka nhi
+
+supabase # provide database
+bcrypt  #provide hashing methods
+
+segno # qr code ki image genearte m help
+pillow # image preprocessing - methods deta h - scale, transform , resize and many more
+
+streamlit #frontend library , gives easy interface in less line of code
