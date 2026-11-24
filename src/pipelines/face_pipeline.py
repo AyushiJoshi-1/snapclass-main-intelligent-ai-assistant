@@ -33,6 +33,7 @@ def get_face_embeddings(image_np):
         encodings.append(np.array(face_descriptor))
     return encodings
 
+@st.cache_resource
 def get_trained_model():
     X = []
     y = []
@@ -52,7 +53,7 @@ def get_trained_model():
     if len(X) == 0:
         return 0
 
-    clf = SVC(kernel='linear', probability=True, clean_weight='balanced') #it will balanced to one of multiple photos
+    clf = SVC(kernel='linear', probability=True, class_weight='balanced') #it will balanced to one of multiple photos
     
     try:
         clf.fit(X, y)
@@ -98,4 +99,4 @@ def predict_attendance(class_image_np):
 
         if best_match_score <= resemblance_threshold:
             detected_student[predicted_id] = True
-    return detected_student, all_students, len(encoding)
+    return detected_student, all_students, len(encodings)
