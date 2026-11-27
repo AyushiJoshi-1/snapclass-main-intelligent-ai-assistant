@@ -49,6 +49,7 @@ def student_screen():
             elif num_faces>1:
                 st.warning('Multiple faces found')
             else:
+                student = None
                 if detected:
                     student_id = list(detected.keys())[0]
                     all_students = get_all_students()
@@ -64,6 +65,7 @@ def student_screen():
                 else:
                     st.info('Face not recognized! You might be a new student!')
                     show_registration = True
+                    
     if show_registration:
         with st.container(border=True):
             st.header('Register new Profile')
