@@ -50,6 +50,7 @@ def process_bulk_audio(audio_bytes, candidates_dict, threshold=0.65):
             identified_results = {}
 
             for start, end in segments:
+                
                 if(end-start)< sr *0.5: #voice- garbage ya irrelevant
                     continue
                 segment_audio = audio[start:end]

@@ -43,25 +43,16 @@ def create_subject(subject_code, name, section, teacher_id):
     return response.data
 
 def get_teacher_subjects(teacher_id):
-    response = supabase.table('subjects').select("*, subject_students(count), attendance_logs(timestamp)").eq("teacher_id", teacher_id).execute()
+    response = supabase.table('subjects').select("*, subject_students(student_id), attendance_logs(timestamp)").eq("teacher_id", teacher_id).execute()
     subjects = response.data
 
 
     for sub in subjects:
-        sub['total_students'] = sub.get("subject_students", [{}])[0].get('count', 0) if sub.get('subject_students') else 0
+        sub['total_students'] = len(sub.get('subject_students',[]))
         attendance = sub.get('attendance_logs', [])
         unique_sessions = len(set(log['timestamp'] for log in attendance))
         sub['total_classes'] = unique_sessions
 
-        # attendance logs
-        
-        # timestamp | studentid | subject id
-
-        # 9:32 5 1
-        # 9:32 3 1
-        # 9:32 4 1
-        # 9:32 7 1
-        
 
         sub.pop('subject_student', None)
         sub.pop('attendance_logs', None)
@@ -88,4 +79,13 @@ def get_student_subjects(student_id):
 
 def get_student_attendance(student_id):
     response = supabase.table('attendance_logs').select('*, subjects(*)').eq('student_id', student_id).execute()
+    return response.data
+
+
+def create_attendance(logs):
+    response = supabase.table('attendance_logs').insert(logs).execute()
+    return response.data
+
+def get_attendance_for_teacher(teacher_id):
+    response = supabase.table('attendance_logs').select("*, subjects!inner(*)").eq('subjects.teacher_id', teacher_id).execute()
     return response.data
