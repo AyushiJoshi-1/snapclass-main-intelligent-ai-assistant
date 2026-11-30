@@ -1,3 +1,4 @@
+streamlit #frontend library , gives easy interface in less line of code
 # Utilities
 numpy
 pandas
@@ -14,7 +15,6 @@ bcrypt  #provide hashing methods
 segno # qr code ki image genearte m help
 pillow # image preprocessing - methods deta h - scale, transform , resize and many more
 
-streamlit #frontend library , gives easy interface in less line of code
 
 librosa
 resemblyzer
