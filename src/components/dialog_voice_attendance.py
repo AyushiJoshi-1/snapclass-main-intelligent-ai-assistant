@@ -12,7 +12,7 @@ from datetime import datetime
 @st.dialog('Voice Attendance')
 
 def voice_attendance_dialog(selected_subject_id):
-    st.write('Record audio of students saying I ampresent. Then AI will recognize the students')
+    st.write('Record audio of students saying I am present. Then AI will recognize the students')
 
     audio_data = None
 
@@ -20,6 +20,9 @@ def voice_attendance_dialog(selected_subject_id):
 
     if st.button('Analyze Audio', width='stretch', type='primary'):
         with st.spinner('Processing Audio data'):
+            if audio_data is None:
+                st.warning("Please record and stop the audio before analyzing.")
+                return
             enrolled_res = supabase.table('subject_students').select("*, students(*)").eq('subject_id',selected_subject_id ).execute()
             enrolled_students = enrolled_res.data
 
@@ -64,7 +67,7 @@ def voice_attendance_dialog(selected_subject_id):
                 })
             st.session_state.voice_attendance_results = (pd.DataFrame(results), attendance_to_log)
 
-    if st.session_state.get('voice_attendance_results'):
+    if st.session_state.get('voice_attendance_results') is not None:
         st.divider()
-        df_results, logs = st.session_state
+        df_results, logs = st.session_state.voice_attendance_results
         show_attendance_result(df_results, logs)
